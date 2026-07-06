@@ -1,0 +1,4 @@
+import { escapeHtml, formatDate, statusLabel } from '../utils/dom.js';
+export function taskCard(task) {
+  return `<article class="task-card" draggable="true" data-task-id="${task.id}"><span class="badge ${task.priority}">${task.priority}</span><h3>${escapeHtml(task.title)}</h3><p>${escapeHtml(task.description)}</p><div class="label-stack">${(task.labels || []).map(label => `<span class="badge">${escapeHtml(label)}</span>`).join('')}</div><div class="progress-track" aria-label="${task.progress}% progress"><div class="progress-bar" style="width:${task.progress}%"></div></div><div class="task-meta"><small>${statusLabel(task.status)} · ${formatDate(task.dueDate)}</small><strong>${task.progress}%</strong></div><div class="task-actions"><a class="button small ghost" href="#/tasks/${task.id}">Details</a><button class="button small" data-edit-task="${task.id}">Edit</button><button class="button small danger" data-delete-task="${task.id}">Delete</button></div></article>`;
+}

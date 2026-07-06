@@ -1,0 +1,1 @@
+export const skeletonPage = () => `<div class="grid cols-4">${Array.from({length:4},()=>'<div class="skeleton" style="height:152px"></div>').join('')}</div><br><div class="skeleton" style="height:360px"></div>`;
